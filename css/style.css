@@ -1,0 +1,838 @@
+/* =========================================================
+   GENEL AYARLAR
+   ========================================================= */
+
+/* Tüm elemanların varsayılan boşlukları sıfırlandı */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Sayfa genel font ayarı */
+body {
+  font-family: "Poppins", sans-serif;
+  overflow-x: hidden;
+}
+
+/* Linklerdeki alt çizgi kaldırıldı */
+a {
+  text-decoration: none;
+}
+
+/* Görsellerin taşmasını engellemek için genel ayar */
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Sayfa içi bağlantılar yumuşak kayar */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 140px;
+}
+
+/* Fixed navbar başlıkları kapatmasın diye anchor boşluğu */
+#home,
+#hizmetler,
+#hakkimizda {
+  scroll-margin-top: 140px;
+}
+
+/* =========================================================
+   ANİMASYONLAR
+   ========================================================= */
+
+/* Navbarın yukarıdan gelme animasyonu */
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Hero yazılarının aşağıdan gelme animasyonu */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Scroll animasyonu başlangıç hali */
+.fade-in-section {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.6s ease-out,
+    transform 0.6s ease-out;
+  will-change: opacity, visibility;
+}
+
+/* Scroll ile görünür olduğunda eklenecek class */
+.fade-in-section.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* =========================================================
+   ORTAK HEADER / NAVBAR
+   ========================================================= */
+
+/* Ana sayfa ve iletişim sayfası için ortak üst menü */
+.home-page .site-header,
+.contact-page .site-header {
+  position: fixed;
+  width: 100%;
+  top: 0;
+  left: 0;
+  padding: 20px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(10px);
+  z-index: 100;
+  animation: fadeInDown 1s ease-out;
+}
+
+/* Logo ve marka adını yan yana tutan alan */
+.brand-area {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+/* Logo görseli */
+.brand-logo {
+  height: 90px;
+  width: auto;
+}
+
+/* Nİ.DEKORASYON yazısı */
+.brand-title {
+  color: white;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+/* Ortak navbar konumu */
+.home-page .site-nav,
+.contact-page .site-nav {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+}
+
+/* Ortak navbar linkleri */
+.home-page .site-nav a,
+.contact-page .site-nav a {
+  color: #fff;
+  margin: 0 15px;
+  font-size: 16px;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+/* Navbar linklerinin hover efekti */
+.home-page .site-nav a:hover,
+.contact-page .site-nav a:hover {
+  color: #00a6ff;
+}
+
+/* =========================================================
+   HAMBURGER MENÜ
+   ========================================================= */
+
+/* Hamburger menü masaüstünde gizlidir */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  z-index: 200;
+}
+
+/* Hamburger çizgileri */
+.hamburger span {
+  width: 30px;
+  height: 3px;
+  background-color: #fff;
+  border-radius: 5px;
+  transition: 0.3s;
+}
+
+/* Aktif hamburger ilk çizgi */
+.hamburger.active span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+
+/* Aktif hamburger orta çizgi */
+.hamburger.active span:nth-child(2) {
+  opacity: 0;
+}
+
+/* Aktif hamburger son çizgi */
+.hamburger.active span:nth-child(3) {
+  transform: rotate(-45deg) translate(5px, -5px);
+}
+
+/* =========================================================
+   HERO ALANI
+   ========================================================= */
+
+/* Ana sayfa giriş alanı */
+.hero {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  position: relative;
+  background: #222;
+  overflow: hidden;
+}
+
+/* Slider kapsayıcı alanı */
+.hero-slider {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+/* Her bir slider görseli */
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 1.5s ease-in-out;
+}
+
+/* Aktif slider görünür olur */
+.hero-slide.active {
+  opacity: 1;
+}
+
+/* Hero alanı karartma efekti */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  z-index: 2;
+}
+
+/* Hero yazı alanı */
+.hero-content {
+  z-index: 3;
+  position: relative;
+  animation: fadeInUp 1s ease-out 0.5s backwards;
+}
+
+/* Hero başlığı */
+.hero h1 {
+  font-size: 60px;
+  color: #fff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  margin-bottom: 20px;
+}
+
+/* Hero açıklaması */
+.hero p {
+  font-size: 20px;
+  margin-top: 15px;
+  color: #fff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* =========================================================
+   GENEL BÖLÜM AYARLARI
+   ========================================================= */
+
+/* Sayfadaki genel section yapısı */
+.section {
+  padding: 100px 40px;
+  text-align: center;
+}
+
+/* Section başlıkları */
+.section h2 {
+  font-size: 32px;
+  margin-bottom: 30px;
+}
+
+/* =========================================================
+   HİZMETLER
+   ========================================================= */
+
+/* Hizmet kartlarını yan yana dizer */
+.card-container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+/* Tek hizmet kartı */
+.card {
+  width: 280px;
+  background: #f3f3f3;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.08);
+  transition: 0.4s;
+  cursor: pointer;
+  position: relative;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+/* Kart içindeki ikon */
+.card img {
+  width: 60px;
+  margin: 0 auto 15px;
+}
+
+/* Kart hover parlaması başlangıç hali */
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  box-shadow: 0 0 0 rgba(0, 150, 255, 0);
+  transition: 0.4s;
+  pointer-events: none;
+}
+
+/* Kart üzerine gelince yukarı çıkar */
+.card:hover {
+  transform: translateY(-10px);
+}
+
+/* Kart üzerine gelince parlama efekti */
+.card:hover::after {
+  box-shadow: 0 0 40px rgba(0, 150, 255, 0.45);
+}
+
+/* =========================================================
+   HİZMET MODALI
+   ========================================================= */
+
+/* Hizmet modal arka planı */
+.service-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(6px);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+/* Modal içerik kutusu */
+.service-modal-content {
+  background: #fff;
+  color: #222;
+  width: 90%;
+  max-width: 900px;
+  padding: 30px;
+  border-radius: 20px;
+  position: relative;
+}
+
+/* Modal kapatma butonu */
+.service-close {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+/* Galeri kontrol butonlarının alanı */
+.service-controls {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15px;
+}
+
+/* Galeri kontrol butonları */
+.service-controls button {
+  background: #00a6ff;
+  color: #fff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+/* Galeri alanı */
+.service-gallery {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  padding-bottom: 10px;
+}
+
+/* Galeri görselleri */
+.service-gallery img {
+  min-width: 260px;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 14px;
+}
+
+/* =========================================================
+   HAKKIMIZDA
+   ========================================================= */
+
+/* Hakkımızda arka planı */
+.about-section {
+  background: #fff;
+}
+
+/* Hakkımızda kapsayıcı */
+.about-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 50px;
+  max-width: 1100px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+/* Hakkımızda metin alanı */
+.about-text {
+  flex: 1;
+}
+
+/* Hakkımızda başlığı */
+.about-text h2 {
+  font-size: 36px;
+  margin-bottom: 20px;
+  color: #222;
+  display: inline-block;
+}
+
+/* Hakkımızda paragrafları */
+.about-text p {
+  font-size: 16px;
+  color: #555;
+  line-height: 1.8;
+  margin-bottom: 15px;
+}
+
+/* Hakkımızda görsel alanı */
+.about-image {
+  flex: 1;
+}
+
+/* Hakkımızda görseli */
+.about-image img {
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+  transition: transform 0.3s;
+}
+
+/* Görsel hover efekti */
+.about-image img:hover {
+  transform: scale(1.02);
+}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+/* Footer alanı */
+.main-footer {
+  background: #1a1a1a;
+  color: #ccc;
+  padding: 60px 40px 20px;
+  font-size: 15px;
+}
+
+/* Footer içeriği */
+.footer-content {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+  border-bottom: 1px solid #333;
+  padding-bottom: 40px;
+}
+
+/* Footer sütunları */
+.footer-col {
+  flex: 1;
+  min-width: 250px;
+}
+
+/* Footer başlıkları */
+.footer-col h3 {
+  color: #fff;
+  margin-bottom: 20px;
+  font-size: 18px;
+}
+
+/* Footer liste ayarı */
+.footer-col ul {
+  list-style: none;
+}
+
+/* Footer liste elemanları */
+.footer-col ul li {
+  margin-bottom: 10px;
+}
+
+/* Footer linkleri */
+.footer-col ul li a {
+  color: #ccc;
+  transition: 0.3s;
+}
+
+/* Footer link hover efekti */
+.footer-col ul li a:hover {
+  color: #00a6ff;
+}
+
+/* Footer alt yazısı */
+.footer-bottom {
+  text-align: center;
+  margin-top: 20px;
+}
+
+/* =========================================================
+   WHATSAPP BUTONU
+   ========================================================= */
+
+/* Sağ altta sabit WhatsApp butonu */
+.whatsapp-btn {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background-color: #25d366;
+  color: white;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  z-index: 1000;
+  transition: transform 0.3s;
+}
+
+/* WhatsApp butonu hover efekti */
+.whatsapp-btn:hover {
+  transform: scale(1.1);
+}
+
+/* =========================================================
+   İLETİŞİM SAYFASI
+   ========================================================= */
+
+/* İletişim sayfası arka planı */
+.contact-page {
+  min-height: 100vh;
+  color: white;
+  background-image:
+    linear-gradient(rgba(70, 0, 0, 0.65), rgba(120, 0, 0, 0.65)),
+    url("../assets/images/boyalar.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* İletişim başlığı navbarın altında kalacak şekilde ayarlandı */
+.contact-title {
+  text-align: center;
+  font-size: 48px;
+  margin: 190px 0 30px;
+  font-weight: 700;
+  text-shadow: 0 4px 15px rgba(0, 0, 0, 0.45);
+}
+
+/* İletişim formunun ana kutusu */
+.contact-wrapper {
+  width: 85%;
+  max-width: 1100px;
+  margin: 0 auto 60px;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 40px;
+  padding: 40px;
+  border-radius: 25px;
+  background: rgba(255, 255, 255, 0.13);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+}
+
+/* Sol taraftaki telefon, e-posta ve konum kutularının kapsayıcısı */
+.info-box {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+}
+
+/* Sol taraftaki her bir bilgi/input kutusu */
+.info-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 18px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.13);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  font-size: 16px;
+}
+
+/* Sol taraftaki ikonlar */
+.info-item img {
+  width: 28px;
+  height: 28px;
+  filter: brightness(0) invert(1);
+}
+
+/* Sol taraftaki input alanları */
+.info-item input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: white;
+  font-size: 16px;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Sol input placeholder rengi */
+.info-item input::placeholder {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* Sol input focus görünümü */
+.info-item input:focus {
+  background: transparent;
+}
+
+/* Sağ taraftaki form alanı */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Sağ taraftaki input ve textarea */
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  outline: none;
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+  font-size: 15px;
+  font-family: "Poppins", sans-serif;
+  resize: none;
+}
+
+/* Sağ form placeholder rengi */
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* Sağ form focus efekti */
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: #ffb3b3;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* Gönder butonu */
+.contact-form button {
+  padding: 16px;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(90deg, #8b0000, #d62828, #ff4d4d);
+  color: white;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 10px 25px rgba(139, 0, 0, 0.45);
+}
+
+/* Gönder butonu hover efekti */
+.contact-form button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(139, 0, 0, 0.6);
+}
+
+/* Form gönderim sonucunun gösterileceği mesaj alanı */
+.contact-message {
+  text-align: center;
+  font-size: 15px;
+  font-weight: 600;
+  margin-top: 5px;
+  min-height: 22px;
+}
+
+/* =========================================================
+   RESPONSIVE TASARIM
+   ========================================================= */
+
+@media (max-width: 900px) {
+  /* Mobilde anchor kayma boşluğu azaltılır */
+  html {
+    scroll-padding-top: 110px;
+  }
+
+  #home,
+  #hizmetler,
+  #hakkimizda {
+    scroll-margin-top: 110px;
+  }
+
+  /* Ana sayfa ve iletişim sayfası header mobil ayarı */
+  .home-page .site-header,
+  .contact-page .site-header {
+    padding: 15px 20px;
+  }
+
+  /* Hamburger menü mobilde görünür */
+  .hamburger {
+    display: flex;
+  }
+
+  /* Mobilde navbar sağdan açılır */
+  .home-page .site-nav,
+  .contact-page .site-nav {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    left: auto;
+    transform: none;
+    width: 250px;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.95);
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: 0.4s;
+    z-index: 150;
+  }
+
+  /* Menü aktif olduğunda görünür olur */
+  .home-page .site-nav.active,
+  .contact-page .site-nav.active {
+    right: 0;
+  }
+
+  /* Mobil navbar linkleri */
+  .home-page .site-nav a,
+  .contact-page .site-nav a {
+    margin: 20px 0;
+    font-size: 20px;
+  }
+
+  /* Hero başlığı mobilde küçültüldü */
+  .hero h1 {
+    font-size: 36px;
+  }
+
+  /* Hero açıklaması mobilde küçültüldü */
+  .hero p {
+    font-size: 16px;
+  }
+
+  /* Bölüm boşlukları mobilde azaltıldı */
+  .section {
+    padding: 60px 20px;
+  }
+
+  /* Hakkımızda bölümü mobilde alt alta gelir */
+  .about-container {
+    flex-direction: column-reverse;
+    text-align: center;
+  }
+
+  /* Hakkımızda başlığı mobilde küçültüldü */
+  .about-text h2 {
+    font-size: 30px;
+  }
+
+  /* İletişim başlığı mobilde navbar altına göre ayarlandı */
+  .contact-title {
+    font-size: 36px;
+    margin: 150px 0 30px;
+  }
+
+  /* İletişim formu mobilde tek sütun olur */
+  .contact-wrapper {
+    width: 90%;
+    grid-template-columns: 1fr;
+    padding: 28px;
+  }
+}
+
+@media (max-width: 500px) {
+  /* Küçük ekranda marka yazısı küçülür */
+  .brand-title {
+    font-size: 22px;
+  }
+
+  /* Küçük ekranda logo küçülür */
+  .brand-logo {
+    height: 60px;
+  }
+
+  /* Küçük ekranda iletişim başlığı küçülür */
+  .contact-title {
+    font-size: 30px;
+    margin: 130px 0 25px;
+  }
+
+  /* İletişim kutusu iç boşluğu azaltılır */
+  .contact-wrapper {
+    padding: 22px;
+  }
+
+  /* Bilgi kutusu yazısı küçülür */
+  .info-item {
+    font-size: 14px;
+  }
+
+  /* Sol input yazısı küçülür */
+  .info-item input {
+    font-size: 14px;
+  }
+}

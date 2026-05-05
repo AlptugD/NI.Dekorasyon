@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <!-- Türkçe karakter desteği -->
+    <meta charset="UTF-8" />
+
+    <!-- Mobil uyumluluk ayarı -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Sayfa başlığı -->
+    <title>İletişim - Nİ Dekorasyon</title>
+
+    <!-- Google Fonts bağlantıları -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <!-- Poppins fontu -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Harici CSS dosyası -->
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <!-- İletişim sayfası için özel class -->
+  <body class="contact-page">
+    <!-- ================= HEADER / NAVBAR BAŞLANGIÇ ================= -->
+    <header class="site-header">
+      <!-- Logo ve marka adı alanı -->
+      <div class="brand-area">
+        <!-- Logo görseli -->
+        <img
+          src="assets/images/ni_dekorasyon_logo_1770725699421.svg"
+          alt="Nİ Dekorasyon Logo"
+          class="brand-logo"
+        />
+
+        <!-- Marka başlığı -->
+        <h1 class="brand-title">Nİ.DEKORASYON</h1>
+      </div>
+
+      <!-- Navigasyon menüsü -->
+      <nav id="navbar" class="site-nav">
+        <!-- Ana sayfaya gider -->
+        <a href="index.html#home" onclick="toggleMenu()">Ana Sayfa</a>
+
+        <!-- Hizmetler bölümüne gider -->
+        <a href="index.html#hizmetler" onclick="toggleMenu()">Hizmetler</a>
+
+        <!-- Hakkımızda bölümüne gider -->
+        <a href="index.html#hakkimizda" onclick="toggleMenu()">Hakkımızda</a>
+
+        <!-- İletişim sayfası -->
+        <a href="iletisim.html" onclick="toggleMenu()">İletişim</a>
+      </nav>
+
+      <!-- Mobil menü butonu -->
+      <div class="hamburger" onclick="toggleMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </header>
+    <!-- ================= HEADER / NAVBAR BİTİŞ ================= -->
+
+    <!-- Sayfa başlığı -->
+    <h1 class="contact-title">İletişim</h1>
+
+    <!-- ================= İLETİŞİM FORM ALANI BAŞLANGIÇ ================= -->
+    <!-- Bu form Node.js + SQLite + Nodemailer sistemine veri gönderir -->
+    <form class="contact-wrapper" id="contactForm">
+      <!-- Sol taraftaki telefon, e-posta ve konum giriş alanları -->
+      <div class="info-box">
+        <!-- Telefon giriş alanı -->
+        <div class="info-item">
+          <img
+            src="https://cdn-icons-png.flaticon.com/512/597/597177.png"
+            alt="Telefon"
+          />
+
+          <input
+            type="tel"
+            name="phone"
+            placeholder="Telefon numaranızı giriniz"
+          />
+        </div>
+
+        <!-- E-posta giriş alanı -->
+        <div class="info-item">
+          <img
+            src="https://cdn-icons-png.flaticon.com/512/732/732200.png"
+            alt="E-posta"
+          />
+
+          <input
+            type="email"
+            name="email"
+            placeholder="E-posta adresinizi giriniz"
+            required
+          />
+        </div>
+
+        <!-- Konum giriş alanı -->
+        <div class="info-item">
+          <img
+            src="https://cdn-icons-png.flaticon.com/512/684/684908.png"
+            alt="Konum"
+          />
+
+          <input
+            type="text"
+            name="location"
+            placeholder="Konum bilginizi giriniz"
+          />
+        </div>
+      </div>
+
+      <!-- Sağ taraftaki ad ve mesaj giriş alanları -->
+      <div class="contact-form">
+        <!-- Ad alanı -->
+        <input type="text" name="fullname" placeholder="Adınız" required />
+
+        <!-- Mesaj alanı -->
+        <textarea
+          name="message"
+          rows="6"
+          placeholder="Mesajınız"
+          required
+        ></textarea>
+
+        <!-- Gönder butonu -->
+        <button type="submit">Gönder</button>
+
+        <!-- Form gönderim sonucu JS tarafından burada gösterilecek -->
+        <p id="contactMessage" class="contact-message"></p>
+      </div>
+    </form>
+    <!-- ================= İLETİŞİM FORM ALANI BİTİŞ ================= -->
+
+    <!-- Harici JavaScript dosyası -->
+    <script src="js/script.js"></script>
+  </body>
+</html>

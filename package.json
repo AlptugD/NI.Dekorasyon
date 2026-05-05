@@ -1,0 +1,15 @@
+{
+  "name": "ni-dekorasyon",
+  "version": "1.0.0",
+  "description": "Nİ Dekorasyon web sitesi - SQLite veritabanlı ve e-posta destekli iletişim formu",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "express": "^4.18.3",
+    "nodemailer": "^8.0.7",
+    "sql.js": "^1.12.0"
+  }
+}

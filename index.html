@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <!-- Türkçe karakter desteği -->
+    <meta charset="UTF-8" />
+
+    <!-- Mobil uyumluluk ayarı -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Sayfa başlığı -->
+    <title>Nİ.DEKORASYON</title>
+
+    <!-- Google Fonts bağlantısı -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Harici CSS dosyası -->
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <!-- Ana sayfa için özel class -->
+  <body class="home-page">
+    <!-- ================= HEADER / NAVBAR BAŞLANGIÇ ================= -->
+    <header class="site-header">
+      <!-- Logo ve marka adı alanı -->
+      <div class="brand-area">
+        <!-- Logo görseli -->
+        <img
+          src="assets/images/ni_dekorasyon_logo_1770725699421.svg"
+          alt="Nİ Dekorasyon Logo"
+          class="brand-logo"
+        />
+
+        <!-- Marka başlığı -->
+        <h1 class="brand-title">Nİ.DEKORASYON</h1>
+      </div>
+
+      <!-- Navigasyon menüsü -->
+      <nav id="navbar" class="site-nav">
+        <!-- Ana sayfa bağlantısı -->
+        <a href="#home" onclick="toggleMenu()">Ana Sayfa</a>
+
+        <!-- Hizmetler bağlantısı -->
+        <a href="#hizmetler" onclick="toggleMenu()">Hizmetler</a>
+
+        <!-- Hakkımızda bağlantısı -->
+        <a href="#hakkimizda" onclick="toggleMenu()">Hakkımızda</a>
+
+        <!-- İletişim sayfasına gider -->
+        <a href="iletisim.html" onclick="toggleMenu()">İletişim</a>
+      </nav>
+
+      <!-- Mobil menü butonu -->
+      <div class="hamburger" onclick="toggleMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </header>
+    <!-- ================= HEADER / NAVBAR BİTİŞ ================= -->
+
+    <!-- ================= HERO BAŞLANGIÇ ================= -->
+    <section class="hero" id="home">
+      <!-- Hero arka plan slider alanı -->
+      <div class="hero-slider">
+        <!-- Birinci slider görseli -->
+        <div
+          class="hero-slide active"
+          style="background-image: url('assets/images/hero-bg-painter-2.jpg')"
+        ></div>
+
+        <!-- İkinci slider görseli -->
+        <div
+          class="hero-slide"
+          style="background-image: url('assets/images/hero-bg-painter-3.jpg')"
+        ></div>
+
+        <!-- Üçüncü slider görseli -->
+        <div
+          class="hero-slide"
+          style="background-image: url('assets/images/hero-bg-painter-4.webp')"
+        ></div>
+      </div>
+
+      <!-- Hero yazı alanı -->
+      <div class="hero-content">
+        <h1>Profesyonel Boya & Dekorasyon Hizmetleri</h1>
+        <p>Kaliteli işçilik, modern tasarım</p>
+      </div>
+    </section>
+    <!-- ================= HERO BİTİŞ ================= -->
+
+    <!-- ================= HİZMETLER BAŞLANGIÇ ================= -->
+    <section class="section" id="hizmetler">
+      <!-- Bölüm başlığı -->
+      <h2>Hizmetlerimiz</h2>
+
+      <!-- Hizmet detay modalı -->
+      <div class="service-modal" id="serviceModal">
+        <div class="service-modal-content">
+          <!-- Modal kapatma butonu -->
+          <span class="service-close" onclick="closeService()">✖</span>
+
+          <!-- Modal başlığı JS ile değişir -->
+          <h2 id="serviceTitle"></h2>
+
+          <!-- Galeri kontrol butonları -->
+          <div class="service-controls">
+            <button onclick="slideGallery(-1)">◀</button>
+            <button onclick="slideGallery(1)">▶</button>
+          </div>
+
+          <!-- Galeri görselleri JS ile buraya eklenir -->
+          <div class="service-gallery" id="serviceGallery"></div>
+        </div>
+      </div>
+
+      <!-- Hizmet kartları -->
+      <div class="card-container">
+        <!-- İç cephe boyama kartı -->
+        <div class="card fade-in-section" onclick="openService('ic')">
+          <img
+            src="https://cdn-icons-png.flaticon.com/512/1042/1042339.png"
+            alt="İç Cephe Boyama"
+          />
+          İç Cephe Boyama
+        </div>
+
+        <!-- Dış cephe boyama kartı -->
+        <div class="card fade-in-section" onclick="openService('dis')">
+          <img
+            src="https://cdn-icons-png.flaticon.com/512/8097/8097824.png"
+            alt="Dış Cephe Boyama"
+          />
+          Dış Cephe Boyama
+        </div>
+
+        <!-- Kartonpiyer ve alçı kartı -->
+        <div class="card fade-in-section" onclick="openService('karton')">
+          <img
+            src="https://cdn-icons-png.flaticon.com/512/3004/3004802.png"
+            alt="Kartonpiyer ve Alçı İşleri"
+          />
+          Kartonpiyer & Alçı İşleri
+        </div>
+      </div>
+    </section>
+    <!-- ================= HİZMETLER BİTİŞ ================= -->
+
+    <!-- ================= HAKKIMIZDA BAŞLANGIÇ ================= -->
+    <section class="section about-section" id="hakkimizda">
+      <div class="about-container fade-in-section">
+        <!-- Hakkımızda görseli -->
+        <div class="about-image">
+          <img
+            src="assets/images/hero-bg-painter-3.jpg"
+            alt="Hakkımızda Görseli"
+          />
+        </div>
+
+        <!-- Hakkımızda metin alanı -->
+        <div class="about-text">
+          <h2>Hakkımızda</h2>
+
+          <p>
+            <strong>Nİ.DEKORASYON</strong> olarak, sektördeki tecrübemiz ve
+            uzman ekibimizle yaşam alanlarınıza değer katıyoruz. Boya, badana,
+            alçı, kartonpiyer ve genel dekorasyon hizmetlerinde kaliteden ödün
+            vermeden, modern ve estetik çözümler sunuyoruz.
+          </p>
+
+          <p>
+            Müşteri memnuniyetini en büyük önceliğimiz olarak görüyor; evinizi
+            veya iş yerinizi kendi yerimiz gibi benimsiyoruz. Birinci sınıf
+            malzeme kullanımı ve titiz işçilik ile hayalinizdeki dekorasyonu
+            gerçeğe dönüştürmek için buradayız.
+          </p>
+
+          <p>
+            Zamanında teslimat ve temiz çalışma prensibimizle, tadilat sürecini
+            sizin için keyifli bir yenilenme deneyimine çeviriyoruz.
+          </p>
+        </div>
+      </div>
+    </section>
+    <!-- ================= HAKKIMIZDA BİTİŞ ================= -->
+
+    <!-- ================= FOOTER BAŞLANGIÇ ================= -->
+    <footer class="main-footer">
+      <div class="footer-content">
+        <!-- Footer marka açıklaması -->
+        <div class="footer-col">
+          <h3>Nİ.DEKORASYON</h3>
+          <p>
+            Evinizi güzelleştirmek için buradayız. Kaliteli işçilik ve modern
+            tasarımlarla hayallerinizi gerçekleştiriyoruz.
+          </p>
+        </div>
+
+        <!-- Footer hızlı linkler -->
+        <div class="footer-col">
+          <h3>Hızlı Linkler</h3>
+          <ul>
+            <li><a href="#home">Ana Sayfa</a></li>
+            <li><a href="#hizmetler">Hizmetler</a></li>
+            <li><a href="#hakkimizda">Hakkımızda</a></li>
+            <li><a href="iletisim.html">İletişim</a></li>
+          </ul>
+        </div>
+
+        <!-- Footer iletişim bilgileri -->
+        <div class="footer-col">
+          <h3>İletişim</h3>
+          <ul>
+            <li>📍 Zonguldak / Türkiye</li>
+            <li>📞 05xx xxx xx xx</li>
+            <li>✉️ dekorasyon@gmail.com</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Footer alt yazısı -->
+      <div class="footer-bottom">
+        <p>&copy; 2025 Nİ.DEKORASYON – Tüm Hakları Saklıdır.</p>
+      </div>
+    </footer>
+    <!-- ================= FOOTER BİTİŞ ================= -->
+
+    <!-- ================= WHATSAPP BUTONU BAŞLANGIÇ ================= -->
+    <a
+      href="https://wa.me/905000000000"
+      class="whatsapp-btn"
+      target="_blank"
+      title="WhatsApp ile İletişime Geç"
+    >
+      <!-- WhatsApp SVG ikonu -->
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="35"
+        height="35"
+        fill="currentColor"
+        viewBox="0 0 16 16"
+      >
+        <path
+          d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z"
+        />
+      </svg>
+    </a>
+    <!-- ================= WHATSAPP BUTONU BİTİŞ ================= -->
+
+    <!-- Harici JavaScript dosyası -->
+    <script src="js/script.js"></script>
+  </body>
+</html>
