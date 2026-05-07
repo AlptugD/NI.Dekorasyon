@@ -1,0 +1,750 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nİ.DEKORASYON</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+      }
+
+      body {
+        background-color: #ffffff;
+        color: #000;
+        overflow-x: hidden;
+      }
+
+      @keyframes fadeInDown {
+        from {
+          opacity: 0;
+          transform: translateY(-20px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* SCROLL ANIMATION CLASS */
+      .fade-in-section {
+        opacity: 0;
+        transform: translateY(20px);
+        transition:
+          opacity 0.6s ease-out,
+          transform 0.6s ease-out;
+        will-change: opacity, visibility;
+      }
+
+      .fade-in-section.is-visible {
+        opacity: 1;
+        transform: none;
+      }
+
+      header {
+        position: fixed;
+        width: 100%;
+        top: 0;
+        left: 0;
+        padding: 20px 40px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: rgba(0, 0, 0, 0.25);
+        backdrop-filter: blur(10px);
+        z-index: 100;
+        animation: fadeInDown 1s ease-out;
+      }
+
+      nav {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        align-items: center;
+      }
+
+      nav a {
+        color: #fff;
+        margin: 0 15px;
+        text-decoration: none;
+        transition: 0.3s;
+      }
+
+      nav a:hover {
+        color: #00a6ff;
+      }
+
+      /* HERO */
+      .hero {
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        text-align: center;
+        position: relative;
+        background: #222;
+        overflow: hidden;
+      }
+
+      .hero-slider {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 1;
+      }
+
+      .hero-slide {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-size: cover;
+        background-position: center;
+        opacity: 0;
+        transition: opacity 1.5s ease-in-out;
+      }
+
+      .hero-slide.active {
+        opacity: 1;
+      }
+
+      /* Dark overlay to make text readable */
+      .hero::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.35);
+        z-index: 2;
+      }
+
+      .hero-content {
+        z-index: 3;
+        position: relative;
+        animation: fadeInUp 1s ease-out 0.5s backwards;
+      }
+
+      .hero h1 {
+        font-size: 60px;
+        color: #fff;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        margin-bottom: 20px;
+      }
+
+      .hero p {
+        font-size: 20px;
+        margin-top: 15px;
+        color: #fff;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+      }
+
+      .section {
+        padding: 100px 40px;
+        text-align: center;
+      }
+
+      .card-container {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 30px;
+      }
+
+      .card {
+        width: 280px;
+        background: #f3f3f3;
+        padding: 30px;
+        border-radius: 16px;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.08);
+        transition: 0.4s;
+        cursor: pointer;
+        position: relative;
+      }
+
+      .card img {
+        width: 60px;
+        margin-bottom: 15px;
+      }
+
+      .card::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 16px;
+        box-shadow: 0 0 0 rgba(0, 150, 255, 0);
+        transition: 0.4s;
+        pointer-events: none;
+      }
+
+      .card:hover {
+        transform: translateY(-10px);
+      }
+
+      .card:hover::after {
+        box-shadow: 0 0 40px rgba(0, 150, 255, 0.45);
+      }
+
+      .service-modal {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.7);
+        backdrop-filter: blur(6px);
+        display: none;
+        justify-content: center;
+        align-items: center;
+        z-index: 999;
+      }
+
+      .service-modal-content {
+        background: #fff;
+        width: 90%;
+        max-width: 900px;
+        padding: 30px;
+        border-radius: 20px;
+        position: relative;
+      }
+
+      .service-close {
+        position: absolute;
+        top: 15px;
+        right: 20px;
+        font-size: 22px;
+        cursor: pointer;
+      }
+
+      .service-controls {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 15px;
+      }
+
+      .service-controls button {
+        background: #00a6ff;
+        color: #fff;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 10px;
+        cursor: pointer;
+        font-size: 18px;
+      }
+
+      .service-gallery {
+        display: flex;
+        gap: 20px;
+        overflow-x: auto;
+        scroll-behavior: smooth;
+        padding-bottom: 10px;
+      }
+
+      .service-gallery img {
+        min-width: 260px;
+        height: 180px;
+        object-fit: cover;
+        border-radius: 14px;
+      }
+
+      /* ABOUT SECTION */
+      .about-container {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 50px;
+        max-width: 1100px;
+        margin: 0 auto;
+        text-align: left;
+      }
+
+      .about-text {
+        flex: 1;
+      }
+
+      .about-text h2 {
+        font-size: 36px;
+        margin-bottom: 20px;
+        color: #222;
+        position: relative;
+        display: inline-block;
+      }
+
+      .about-text p {
+        font-size: 16px;
+        color: #555;
+        line-height: 1.8;
+        margin-bottom: 15px;
+      }
+
+      .about-image {
+        flex: 1;
+      }
+
+      .about-image img {
+        width: 100%;
+        height: auto;
+        border-radius: 20px;
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        transition: transform 0.3s;
+      }
+
+      .about-image img:hover {
+        transform: scale(1.02);
+      }
+
+      @media (max-width: 900px) {
+        .about-container {
+          flex-direction: column-reverse;
+          text-align: center;
+        }
+
+        .about-text h2 {
+          font-size: 30px;
+        }
+      }
+
+      /* WHATSAPP BUTTON */
+      .whatsapp-btn {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        background-color: #25d366;
+        color: white;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 30px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        text-decoration: none;
+        z-index: 1000;
+        transition: transform 0.3s;
+      }
+
+      .whatsapp-btn:hover {
+        transform: scale(1.1);
+      }
+
+      /* NEW FOOTER */
+      .main-footer {
+        background: #1a1a1a;
+        color: #ccc;
+        padding: 60px 40px 20px;
+        font-size: 15px;
+      }
+
+      .footer-content {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 40px;
+        max-width: 1200px;
+        margin: 0 auto;
+        border-bottom: 1px solid #333;
+        padding-bottom: 40px;
+      }
+
+      .footer-col {
+        flex: 1;
+        min-width: 250px;
+      }
+
+      .footer-col h3 {
+        color: #fff;
+        margin-bottom: 20px;
+        font-size: 18px;
+      }
+
+      .footer-col ul {
+        list-style: none;
+      }
+
+      .footer-col ul li {
+        margin-bottom: 10px;
+      }
+
+      .footer-col ul li a {
+        color: #ccc;
+        text-decoration: none;
+        transition: 0.3s;
+      }
+
+      .footer-col ul li a:hover {
+        color: #00a6ff;
+      }
+
+      .footer-bottom {
+        text-align: center;
+        margin-top: 20px;
+      }
+
+      /* HAMBURGER MENU */
+      .hamburger {
+        display: none;
+        flex-direction: column;
+        gap: 5px;
+        cursor: pointer;
+        z-index: 200;
+      }
+
+      .hamburger span {
+        width: 30px;
+        height: 3px;
+        background-color: #fff;
+        border-radius: 5px;
+        transition: 0.3s;
+      }
+
+      /* MOBILE RESPONSIVE */
+      @media screen and (max-width: 900px) {
+        header {
+          padding: 15px 20px;
+        }
+
+        .hamburger {
+          display: flex;
+        }
+
+        nav {
+          position: fixed;
+          top: 0;
+          right: -100%;
+          /* Hidden by default */
+          left: auto;
+          transform: none;
+          width: 250px;
+          height: 100vh;
+          background: rgba(0, 0, 0, 0.95);
+          flex-direction: column;
+          justify-content: center;
+          align-items: center;
+          transition: 0.4s;
+          z-index: 150;
+        }
+
+        nav.active {
+          right: 0;
+        }
+
+        nav a {
+          margin: 20px 0;
+          font-size: 20px;
+        }
+
+        /* Hamburger animation when active */
+        .hamburger.active span:nth-child(1) {
+          transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+          opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+          transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        .hero h1 {
+          font-size: 36px;
+        }
+
+        .hero p {
+          font-size: 16px;
+        }
+
+        .section {
+          padding: 60px 20px;
+        }
+
+        /* About section mobile adjustments were already partly there, ensuring full coverage */
+        .about-container {
+          flex-direction: column-reverse;
+          text-align: center;
+          gap: 30px;
+        }
+
+        .about-text h2 {
+          font-size: 28px;
+        }
+
+        .footer-content {
+          flex-direction: column;
+          gap: 30px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <script>
+      function openService(type) {
+        const modal = document.getElementById("serviceModal");
+        const title = document.getElementById("serviceTitle");
+        const gallery = document.getElementById("serviceGallery");
+        gallery.innerHTML = "";
+        modal.style.display = "flex";
+
+        let images = [];
+        if (type === "ic") {
+          title.innerText = "İç Cephe Boyama";
+          images = ["ic1.jpg", "ic2.jpg", "ic3.jpg"];
+        }
+        if (type === "dis") {
+          title.innerText = "Dış Cephe Boyama";
+          images = ["dis1.jpg", "dis2.jpg", "dis3.jpg"];
+        }
+        if (type === "karton") {
+          title.innerText = "Kartonpiyer & Alçı";
+          images = ["karton1.jpg", "karton2.jpg"];
+        }
+
+        images.forEach((src) => {
+          const img = document.createElement("img");
+          img.src = src;
+          gallery.appendChild(img);
+        });
+      }
+
+      function closeService() {
+        document.getElementById("serviceModal").style.display = "none";
+      }
+
+      function slideGallery(dir) {
+        document.getElementById("serviceGallery").scrollLeft += dir * 300;
+      }
+
+      function toggleMenu() {
+        const nav = document.getElementById("navbar");
+        const hamburger = document.querySelector(".hamburger");
+        nav.classList.toggle("active");
+        hamburger.classList.toggle("active");
+      }
+    </script>
+
+    <header>
+      <div style="display: flex; align-items: center; gap: 15px">
+        <img src="ni_dekorasyon_logo_1770725699421.svg" style="height: 90px" />
+        <h1 style="color: white">Nİ.DEKORASYON</h1>
+      </div>
+
+      <nav id="navbar">
+        <a href="#home" onclick="toggleMenu()">Ana Sayfa</a>
+        <a href="#hakkimizda" onclick="toggleMenu()">Hakkımızda</a>
+        <a href="#hizmetler" onclick="toggleMenu()">Hizmetler</a>
+        <a href="iletişim.html">İletişim</a>
+      </nav>
+
+      <div class="hamburger" onclick="toggleMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </header>
+
+    <section class="hero" id="home">
+      <div class="hero-slider">
+        <!-- 1. The user's uploaded image -->
+        <div
+          class="hero-slide active"
+          style="background-image: url(&quot;hero-bg-painter-2.jpg&quot;)"
+        ></div>
+        <!-- 2. New image 3 -->
+        <div
+          class="hero-slide"
+          style="background-image: url(&quot;hero-bg-painter-3.jpg&quot;)"
+        ></div>
+        <!-- 3. New image 4 -->
+        <div
+          class="hero-slide"
+          style="background-image: url(&quot;hero-bg-painter-4.webp&quot;)"
+        ></div>
+      </div>
+
+      <div class="hero-content">
+        <h1>Profesyonel Boya & Dekorasyon Hizmetleri</h1>
+        <p>Kaliteli işçilik, modern tasarım</p>
+      </div>
+    </section>
+
+    <section class="section" id="hizmetler">
+      <h2>Hizmetlerimiz</h2>
+
+      <div class="service-modal" id="serviceModal">
+        <div class="service-modal-content">
+          <span class="service-close" onclick="closeService()">✖</span>
+          <h2 id="serviceTitle"></h2>
+
+          <div class="service-controls">
+            <button onclick="slideGallery(-1)">◀</button>
+            <button onclick="slideGallery(1)">▶</button>
+          </div>
+
+          <div class="service-gallery" id="serviceGallery"></div>
+        </div>
+      </div>
+
+      <div class="card-container">
+        <div class="card fade-in-section" onclick="openService('ic')">
+          <img src="https://cdn-icons-png.flaticon.com/512/1042/1042339.png" />
+          İç Cephe Boyama
+        </div>
+
+        <div class="card fade-in-section" onclick="openService('dis')">
+          <img src="https://cdn-icons-png.flaticon.com/512/8097/8097824.png" />
+          Dış Cephe Boyama
+        </div>
+
+        <div class="card fade-in-section" onclick="openService('karton')">
+          <img src="https://cdn-icons-png.flaticon.com/512/3004/3004802.png" />
+          Kartonpiyer & Alçı İşleri
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="hakkimizda" style="background: #fff">
+      <div class="about-container fade-in-section">
+        <div class="about-image">
+          <!-- Using an existing image or you can upload a new one -->
+          <img src="hero-bg-painter-3.jpg" alt="Hakkımızda Resim" />
+        </div>
+        <div class="about-text">
+          <h2>Hakkımızda</h2>
+          <p>
+            <strong>Nİ.DEKORASYON</strong> olarak, sektördeki tecrübemiz ve
+            uzman ekibimizle yaşam alanlarınıza değer katıyoruz. Boya, badana,
+            alçı, kartonpiyer ve genel dekorasyon hizmetlerinde kaliteden ödün
+            vermeden, modern ve estetik çözümler sunuyoruz.
+          </p>
+          <p>
+            Müşteri memnuniyetini en büyük önceliğimiz olarak görüyor; evinizi
+            veya iş yerinizi kendi yerimiz gibi benimsiyoruz. Birinci sınıf
+            malzeme kullanımı ve titiz işçilik ile hayalinizdeki dekorasyonu
+            gerçeğe dönüştürmek için buradayız.
+          </p>
+          <p>
+            Zamanında teslimat ve temiz çalışma prensibimizle, tadilat sürecini
+            sizin için keyifli bir yenilenme deneyimine çeviriyoruz.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROFESSIONAL FOOTER -->
+    <footer class="main-footer">
+      <div class="footer-content">
+        <div class="footer-col">
+          <h3>Nİ.DEKORASYON</h3>
+          <p>
+            Evinizi güzelleştirmek için buradayız. Kaliteli işçilik ve modern
+            tasarımlarla hayallerinizi gerçekleştiriyoruz.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h3>Hızlı Linkler</h3>
+          <ul>
+            <li><a href="#home">Ana Sayfa</a></li>
+            <li><a href="index.html#hakkimizda">Hakkımızda</a></li>
+            <li><a href="#hizmetler">Hizmetler</a></li>
+            <li><a href="iletişim.html">İletişim</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>İletişim</h3>
+          <ul>
+            <li>📍 Zonguldak / Türkiye</li>
+            <li>📞 05xx xxx xx xx</li>
+            <li>✉️ dekorasyon@gmail.com</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 Nİ.DEKORASYON – Tüm Hakları Saklıdır.</p>
+      </div>
+    </footer>
+
+    <!-- WHATSAPP BUTTON (using an SVG icon for simplicity) -->
+    <a
+      href="https://wa.me/905000000000"
+      class="whatsapp-btn"
+      target="_blank"
+      title="WhatsApp ile İletişime Geç"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="35"
+        height="35"
+        fill="currentColor"
+        viewBox="0 0 16 16"
+      >
+        <path
+          d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z"
+        />
+      </svg>
+    </a>
+
+    <script>
+      // HERO SLIDER
+      document.addEventListener("DOMContentLoaded", function () {
+        // HERO SLIDER LOGIC
+        let currentSlide = 0;
+        const slides = document.querySelectorAll(".hero-slide");
+
+        function nextSlide() {
+          if (slides.length === 0) return;
+          slides[currentSlide].classList.remove("active");
+          currentSlide = (currentSlide + 1) % slides.length;
+          slides[currentSlide].classList.add("active");
+        }
+
+        if (slides.length > 0) {
+          setInterval(nextSlide, 4000);
+        }
+
+        // SCROLL ANIMATIONS
+        const observerOptions = {
+          root: null,
+          rootMargin: "0px",
+          threshold: 0.1,
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target); // Run once
+            }
+          });
+        }, observerOptions);
+
+        const sections = document.querySelectorAll(".fade-in-section");
+        sections.forEach((section) => {
+          observer.observe(section);
+        });
+      });
+    </script>
+  </body>
+</html>
