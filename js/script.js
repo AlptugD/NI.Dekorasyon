@@ -30,9 +30,10 @@ function openService(type) {
     title.innerText = "İç Cephe Boyama";
 
     images = [
-      "assets/images/ic1.jpg",
-      "assets/images/ic2.jpg",
-      "assets/images/ic3.jpg",
+      "assets/images/hero-bg-painter-3.jpg",
+      "assets/images/ic-cephe-boyalari_6d1df.jpg",
+      "assets/images/istanbul-boya-badana-boya-ustalari-ve-fiyatlar-26dVKcGx-1.jpeg",
+      "assets/images/images.jpg",
     ];
   }
 
@@ -64,6 +65,11 @@ function openService(type) {
     // Görsel için alternatif açıklama eklenir
     img.alt = title.innerText;
 
+    // Tıklandığında tam ekran büyütme fonksiyonunu çağırır
+    img.onclick = function() {
+      openImageZoom(this.src);
+    };
+
     // Görsel galeriye eklenir
     gallery.appendChild(img);
   });
@@ -75,6 +81,24 @@ function closeService() {
   const modal = document.getElementById("serviceModal");
 
   // Modal varsa kapatılır
+  if (modal) {
+    modal.style.display = "none";
+  }
+}
+
+/* Tam ekran görsel modalını açar */
+function openImageZoom(src) {
+  const modal = document.getElementById("imageZoomModal");
+  const zoomedImg = document.getElementById("zoomedImage");
+  if (modal && zoomedImg) {
+    zoomedImg.src = src;
+    modal.style.display = "flex";
+  }
+}
+
+/* Tam ekran görsel modalını kapatır */
+function closeImageZoom() {
+  const modal = document.getElementById("imageZoomModal");
   if (modal) {
     modal.style.display = "none";
   }
