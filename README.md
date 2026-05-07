@@ -95,6 +95,12 @@ Nİ.DEKORASYON
 
 Bu bölümde projeye ait temel sayfaların ekran görüntüleri yer almaktadır.
 
+## Canlı Demo
+
+Projeyi canlı olarak görüntülemek için aşağıdaki bağlantıyı kullanabilirsiniz:
+
+[Projeyi Görüntüle](https://alptugd.github.io/NI.Dekorasyon/)
+
 ### Ana Sayfa
 
 Ana sayfada firma logosu, sabit navbar, arka plan görsel sliderı, hizmetler bölümü ve hakkımızda alanı bulunmaktadır.
