@@ -1,3 +1,22 @@
+# Bağımlılıklar (Kurulum dosyaları)
 node_modules/
+
+# Ortam değişkenleri ve gizli bilgiler (Şifreler, API anahtarları vs.)
 .env
+.env.*
+
+# Veritabanı dosyaları (Gerçek verilerinizin olduğu klasör veya dosyalar)
 database/
+*.sqlite
+*.sqlite3
+*.db
+*.db3
+
+# Log (Günlük) dosyaları
+logs
+*.log
+npm-debug.log*
+
+# İşletim sistemine özgü gizli dosyalar
+.DS_Store
+Thumbs.db
